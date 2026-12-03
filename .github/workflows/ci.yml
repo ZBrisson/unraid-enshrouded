@@ -15,8 +15,8 @@ jobs:
   static:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install pytest pyflakes
@@ -29,7 +29,7 @@ jobs:
       - run: python -m pytest -q tests/
       - run: shellcheck tests/*.sh
       - name: actionlint
-        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest -color
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 
   branches:
     runs-on: ubuntu-26.04
@@ -37,7 +37,7 @@ jobs:
       images: ${{ steps.b.outputs.images }}
       unraid: ${{ steps.b.outputs.unraid }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: b
         run: |
           images=$(python3 tools/template.py branches my-enshrouded.xml)
@@ -56,7 +56,7 @@ jobs:
         include: ${{ fromJSON(needs.branches.outputs.images) }}
     name: image (${{ matrix.name }})
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Pull
         run: |
           docker pull "${{ matrix.image }}"
@@ -78,7 +78,7 @@ jobs:
         include: ${{ fromJSON(needs.branches.outputs.unraid) }}
     name: steam (${{ matrix.name }})
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/unraid-docker
         with:
           version: ${{ matrix.docker }}
@@ -94,7 +94,7 @@ jobs:
     needs: static
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
           for key in TemplateURL Icon; do
             url=$(python3 tools/template.py get my-enshrouded.xml "$key")
